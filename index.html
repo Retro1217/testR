@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>测测你的"劳动者本色"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+            background: linear-gradient(180deg, #FFF8E7 0%, #FFE4C4 50%, #F5D5A0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #FFFBF5;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(139, 90, 40, 0.15);
+            overflow: hidden;
+            position: relative;
+            min-height: 600px;
+        }
+
+        /* 页面容器 */
+        .page {
+            display: none;
+            padding: 40px 28px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 封面页 */
+        .cover-hands {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .cover-hand-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .cover-hand-icons span {
+            font-size: 40px;
+            animation: float 3s infinite;
+        }
+
+        .cover-hand-icons span:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .cover-hand-icons span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .cover-hand-icons span:nth-child(3) {
+            animation-delay: 1s;
+        }
+        .cover-hand-icons span:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        .cover-hand-icons span:nth-child(5) {
+            animation-delay: 2s;
+        }
+        .cover-hand-icons span:nth-child(6) {
+            animation-delay: 2.5s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .title-main {
+            font-size: 28px;
+            font-weight: 800;
+            color: #5D3A1A;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .title-sub {
+            font-size: 15px;
+            color: #8B6914;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .btn-start {
+            display: inline-block;
+            background: linear-gradient(135deg, #E8A840 0%, #D4893A 100%);
+            color: #FFF;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 14px 48px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 24px rgba(212, 137, 58, 0.35);
+            transition: all 0.3s ease;
+            animation: btnPulse 2s infinite;
+        }
+
+        @keyframes btnPulse {
+            0%,
+            100% {
+                box-shadow: 0 8px 24px rgba(212, 137, 58, 0.35);
+            }
+            50% {
+                box-shadow: 0 12px 32px rgba(212, 137, 58, 0.55);
+            }
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(212, 137, 58, 0.5);
+        }
+
+        .btn-start:active {
+            transform: scale(0.96);
+        }
+
+        /* 题目页 */
+        .question-number {
+            font-size: 13px;
+            color: #B8863C;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .question-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #3E2510;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .question-illustration {
+            font-size: 70px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .options-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .option-item {
+            display: block;
+            width: 100%;
+            background: #FFF9F0;
+            border: 2px solid #E8D5B8;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #5D3A1A;
+            transition: all 0.25s ease;
+            text-align: left;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+
+        .option-item:hover {
+            background: #FFF3E0;
+            border-color: #D4893A;
+            transform: translateX(4px);
+        }
+
+        .option-item:active {
+            background: #FFE8CC;
+            transform: scale(0.98);
+        }
+
+        .option-letter {
+            display: inline-block;
+            background: #E8D5B8;
+            color: #5D3A1A;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #E8D5B8;
+            border-radius: 3px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E8A840, #D4893A);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        /* 结果页 */
+        .result-icon {
+            font-size: 100px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #5D3A1A;
+            margin-bottom: 4px;
+        }
+
+        .result-subtitle {
+            font-size: 14px;
+            color: #8B6914;
+            margin-bottom: 6px;
+        }
+
+        .result-representative {
+            font-size: 13px;
+            color: #B8863C;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .result-content {
+            text-align: left;
+            background: #FFF9F0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #3E2510;
+            border-left: 4px solid #E8A840;
+        }
+
+        .result-content p {
+            margin-bottom: 10px;
+        }
+
+        .result-highlight {
+            font-weight: 700;
+            color: #5D3A1A;
+            font-size: 16px;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .btn-share {
+            display: inline-block;
+            background: linear-gradient(135deg, #E8A840 0%, #D4893A 100%);
+            color: #FFF;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 12px 36px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            margin: 8px;
+            box-shadow: 0 6px 20px rgba(212, 137, 58, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-share:active {
+            transform: scale(0.96);
+        }
+
+        .btn-retry {
+            display: inline-block;
+            background: transparent;
+            color: #8B6914;
+            font-size: 14px;
+            padding: 10px 28px;
+            border-radius: 50px;
+            border: 2px solid #E8D5B8;
+            cursor: pointer;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-retry:hover {
+            border-color: #D4893A;
+            color: #5D3A1A;
+        }
+
+        /* 海报弹窗 */
+        .poster-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster-modal.show {
+            display: flex;
+        }
+
+        .poster-card {
+            width: 320px;
+            background: #FFFBF5;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .poster-icon {
+            font-size: 80px;
+            margin-bottom: 12px;
+        }
+
+        .poster-quote {
+            font-size: 18px;
+            font-weight: 700;
+            color: #5D3A1A;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .poster-identity {
+            font-size: 13px;
+            color: #8B6914;
+            margin-bottom: 16px;
+        }
+
+        .poster-tag {
+            display: inline-block;
+            background: #E8D5B8;
+            color: #5D3A1A;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .poster-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #B8863C;
+            background: none;
+            border: none;
+        }
+
+        .poster-save-tip {
+            font-size: 11px;
+            color: #B8863C;
+            margin-top: 12px;
+        }
+
+        /* 隐藏canvas */
+        #posterCanvas {
+            display: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 440px) {
+            .container {
+                border-radius: 20px;
+            }
+            .page {
+                padding: 30px 20px;
+            }
+            .title-main {
+                font-size: 24px;
+            }
+            .question-title {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        <!-- ===== 封面页 ===== -->
+        <div class="page active" id="page-cover">
+            <div class="cover-hands">✋🤚🖐️</div>
+            <div class="cover-hand-icons">
+                <span>🖐️</span><span>🤚</span><span>✋</span><span>👐</span><span>👊</span><span>☁️</span>
+            </div>
+            <div class="title-main">测测你的"劳动者本色"</div>
+            <div class="title-sub">10道题，看看你骨子里和哪种劳动者最像</div>
+            <button class="btn-start" onclick="startTest()">开始测试</button>
+        </div>
+
+        <!-- ===== 题目页（动态生成） ===== -->
+        <div class="page" id="page-question">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="question-number" id="qNumber"></div>
+            <div class="question-title" id="qTitle"></div>
+            <div class="question-illustration" id="qIllustration"></div>
+            <div class="options-list" id="optionsList"></div>
+        </div>
+
+        <!-- ===== 结果页（动态生成） ===== -->
+        <div class="page" id="page-result">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+            <div class="result-representative" id="resultRepresentative"></div>
+            <div class="result-content" id="resultContent"></div>
+            <button class="btn-share" onclick="showPoster()">📮 生成专属海报</button>
+            <br>
+            <button class="btn-retry" onclick="restartTest()">🔄 再测一次</button>
+        </div>
+    </div>
+
+    <!-- 海报弹窗 -->
+    <div class="poster-modal" id="posterModal">
+        <div class="poster-card" id="posterCard">
+            <button class="poster-close" onclick="closePoster()">✕</button>
+            <div class="poster-icon" id="posterIcon"></div>
+            <div class="poster-quote" id="posterQuote"></div>
+            <div class="poster-identity" id="posterIdentity"></div>
+            <div class="poster-tag">#劳动者本色#</div>
+            <div class="poster-save-tip">📸 长按截图保存海报</div>
+        </div>
+    </div>
+
+    <!-- 隐藏canvas用于生成海报图片 -->
+    <canvas id="posterCanvas" width="750" height="1334"></canvas>
+
+    <script>
+        // ===== 题目数据 =====
+        const questions = [{
+            id: 1,
+            title: '你刚接到一项复杂的劳动任务，你最可能先做什么？',
+            illustration: '📋',
+            options: [
+                { text: '先把所有步骤在脑子里过一遍，理出清晰的流程图', scores: { I: 2 } },
+                { text: '找有经验的人聊一聊，边聊边理清思路', scores: { E: 2 } },
+                { text: '先动手干起来，遇到问题再调整', scores: { P: 2 } },
+                { text: '找一个安静的地方，自己先琢磨透了再开工', scores: { I: 1, T: 1 } }
+            ]
+        }, {
+            id: 2,
+            title: '一个工具箱摆在面前，你的第一反应是？',
+            illustration: '🧰',
+            options: [
+                { text: '先辨认每个工具叫什么、是干什么用的', scores: { S: 2 } },
+                { text: '想象自己能用这些工具做出什么来', scores: { N: 2 } },
+                { text: '拿起一个就开始用，好用就用，不好用再换', scores: { P: 2 } },
+                { text: '检查工具的完好程度，该磨的磨，该擦的擦', scores: { S: 1, T: 1 } }
+            ]
+        }, {
+            id: 3,
+            title: '你发现隔壁工位的同事干活时情绪低落，你会？',
+            illustration: '👥',
+            options: [
+                { text: '先把自己手头的活儿做好，不给别人添乱', scores: { T: 2 } },
+                { text: '过去问一句"还好吗？需要帮忙吗？"', scores: { F: 2 } },
+                { text: '默默把两个人的公共区域收拾干净，让他舒服一点', scores: { F: 1, S: 1 } },
+                { text: '等下班后找个机会约他吃饭聊聊', scores: { E: 1, F: 1 } }
+            ]
+        }, {
+            id: 4,
+            title: '一项劳动需要连续干十天，你通常怎么安排？',
+            illustration: '📅',
+            options: [
+                { text: '提前列好每天的进度表，严格按计划推进', scores: { J: 2 } },
+                { text: '有个大方向，灵活调整，状态好多干点，状态差就歇', scores: { P: 2 } },
+                { text: '把任务拆成小目标，完成一个勾一个，很有成就感', scores: { J: 1, T: 1 } },
+                { text: '先评估最难的环节，集中精力攻克关键节点', scores: { T: 1, N: 1 } }
+            ]
+        }, {
+            id: 5,
+            title: '你怎么看"手艺"这件事？',
+            illustration: '🎋',
+            options: [
+                { text: '手艺是练出来的，一万小时定律不会骗人', scores: { S: 2 } },
+                { text: '手艺背后有一种心意和温度，机器永远替代不了', scores: { N: 2 } },
+                { text: '手艺就是把一件事做到超出别人预期的程度', scores: { T: 2 } },
+                { text: '手艺的传承，说到底靠的是人和人之间的真心传授', scores: { F: 2 } }
+            ]
+        }, {
+            id: 6,
+            title: '干完一天活，哪种状态让你最满足？',
+            illustration: '🌅',
+            options: [
+                { text: '看着成果摆在眼前，实实在在能摸到、能看见', scores: { S: 2 } },
+                { text: '今天帮到了一个人，他回头说了声"谢谢"', scores: { F: 2 } },
+                { text: '今天解决了那个最难的问题，豁然开朗', scores: { T: 2 } },
+                { text: '今天教了一个新人，他学会了一点点，眼神亮了', scores: { E: 1, F: 1 } }
+            ]
+        }, {
+            id: 7,
+            title: '在团队里干活，你更习惯哪种方式？',
+            illustration: '🤝',
+            options: [
+                { text: '各有分工，自己领一块独立负责，定期汇报进度', scores: { I: 2 } },
+                { text: '随时沟通，大家一起想办法，互相搭着往前推', scores: { E: 2 } },
+                { text: '不求分工太细，哪需要人就去哪，灵活补位', scores: { F: 1, P: 1 } },
+                { text: '自己干完自己的，再主动去问别人需不需要帮忙', scores: { I: 1, F: 1 } }
+            ]
+        }, {
+            id: 8,
+            title: '你更在意劳动的哪个方面？',
+            illustration: '⚖️',
+            options: [
+                { text: '效率高不高，活儿干得漂不漂亮', scores: { T: 2 } },
+                { text: '这个过程中人和人之间相处得舒不舒服', scores: { F: 2 } },
+                { text: '这件事本身有没有意义，值不值得花时间', scores: { N: 2 } },
+                { text: '做完了能不能留下一件经得起看的成果', scores: { S: 2 } }
+            ]
+        }, {
+            id: 9,
+            title: '如果让你带一个完全没经验的人干活，你会？',
+            illustration: '🧑‍🏫',
+            options: [
+                { text: '先做一遍给他看，让他照着学，一步一步来', scores: { S: 1, J: 1 } },
+                { text: '先问他哪里不懂，再针对性讲解，因材施教', scores: { N: 1, F: 1 } },
+                { text: '带着他一起做，在做的过程中让他自己领悟', scores: { P: 2 } },
+                { text: '把他交给你信任的人带，自己盯关键环节和质量', scores: { T: 1, I: 1 } }
+            ]
+        }, {
+            id: 10,
+            title: '如果你可以用一辈子的时间只做好一件事，你希望这件事是什么？',
+            illustration: '🛤️',
+            options: [
+                { text: '盖一座能立一百年、让无数人走过的桥', scores: { direct: 'engineer' } },
+                { text: '把一门技艺练到"看的人都说绝了"的程度', scores: { direct: 'craftsman' } },
+                { text: '让一群人的生活和精神状态变得比以前更好', scores: { direct: 'teacher' } },
+                { text: '守着一个地方，照顾好每一个需要照顾的人', scores: { direct: 'nurse' } },
+                { text: '每天把一件简单的事做好，让世界多一份安心', scores: { direct: 'cleaner' } },
+                { text: '为这个世界留下一首能传下去的诗或一幅画', scores: { direct: 'resting' } }
+            ]
+        }];
+
+        // ===== 结果数据 =====
+        const results = {
+            'engineer': {
+                id: 'engineer',
+                name: '工程师',
+                icon: '🏗️',
+                title: '你是 图纸背后的人',
+                subtitle: '你骨子里，是工程师',
+                representative: '代表人物：詹天佑',
+                quote: '在心里修完一座桥之前，不动声色。',
+                content: `<p>你是那种脑子比手快的人。</p>
+<p>别人看到一堆砖头水泥，你已经看到了一座桥、一条路、一段铁轨。</p>
+<p>你不是不喜欢动手，而是习惯先把所有事情想透彻——承重够不够、坡度合不合理、十年后出了故障怎么修。</p>
+<p>你不是冷漠。你的热情藏在那张画满红线的图纸里。桥修好了、路通车了，你站在后面不吭声。但这座城市因为你，少绕了很多弯路。</p>
+<p class="result-highlight">你是<b>图纸背后的人</b>。</p>
+<p>致敬每一位像詹天佑那样、把蓝图变成现实的工程师——你建构的不是钢筋水泥，是一个时代向前走的骨骼。</p>`
+            },
+            'nurse': {
+                id: 'nurse',
+                name: '社区医护',
+                icon: '💉',
+                title: '你是 让"医"字有温度的人',
+                subtitle: '你骨子里，是社区医护',
+                representative: '代表人物：林巧稚',
+                quote: '用手接住过的不止是体温，还有害怕。',
+                content: `<p>你是那种记住所有人名字、所有人状况的人。</p>
+<p>社区里哪个老人有高血压、哪家孩子该打疫苗了，你比日历还清楚。</p>
+<p>你不是只在医院里穿白大褂——在楼道里、在小区门口、在任何有人不舒服的地方。</p>
+<p>你的手量过血压、打过针、换过药，也曾在夜深人静的病房里，轻轻拍过一个怕疼的小孩。</p>
+<p>你说不上什么大道理。但你往那一站，大家就觉得安全。</p>
+<p class="result-highlight">你是<b>让"医"字有了温度的人</b>。</p>
+<p>致敬每一位像林巧稚那样、用一双手守护生命的医护工作者——你的名字可能没人记住，但你握过的手，都知道。</p>`
+            },
+            'craftsman': {
+                id: 'craftsman',
+                name: '手艺人',
+                icon: '🪚',
+                title: '你是 让时光慢下来的人',
+                subtitle: '你骨子里，是手艺人',
+                representative: '代表人物：齐白石',
+                quote: '不教一日闲过。',
+                content: `<p>你是那种拿起工具就忘了时间的人。</p>
+<p>不喜欢热闹，也不爱解释自己在干什么。但当你把一块木头、一片竹篾、一团泥巴变成一条会游的鱼、一只会叫的鸟，所有人都安静了。</p>
+<p>你相信手比嘴诚实。一件东西好不好，摸上去就知道。</p>
+<p>你不是孤独。你是把所有想说的话都刻进了作品里。</p>
+<p class="result-highlight">你是<b>让时光慢下来的人</b>。</p>
+<p>致敬每一位像齐白石那样、用一辈子打磨一门手艺的匠人——你传承的不只是技艺，是这个民族不该被遗忘的手温。</p>`
+            },
+            'teacher': {
+                id: 'teacher',
+                name: '教师',
+                icon: '📖',
+                title: '你是 种星星的人',
+                subtitle: '你骨子里，是教师',
+                representative: '代表人物：张桂梅',
+                quote: '在黑板上种星星的人。',
+                content: `<p>你是那种站在讲台上眼睛会发光的人。</p>
+<p>教室破一点没关系，黑板旧了也没关系。你讲着讲着就蹲下来，和那个坐在角落里的孩子平视。</p>
+<p>你没教过什么惊天动地的内容，但多年后有学生写信说："老师，你当年说的那句话，我还记得。"</p>
+<p>你教的课文他们可能会背，也可能忘了。但你给他们的信心——没忘。</p>
+<p class="result-highlight">你是<b>种星星的人</b>。</p>
+<p>致敬每一位像张桂梅那样、把自己活成一束光的老师——你握粉笔的手，正在改写别人的命运。</p>`
+            },
+            'cleaner': {
+                id: 'cleaner',
+                name: '环卫工人',
+                icon: '🧹',
+                title: '你是 城市最早看见日出的人',
+                subtitle: '你骨子里，是环卫工人',
+                representative: '代表人物：时传祥',
+                quote: '宁愿一人脏，换来万家净。',
+                content: `<p>你是最早出门的那一个，也是最晚收工的那一个。</p>
+<p>你带着扫帚、推着垃圾车，把一整条街当成自家的院子。没人要求你一尘不染，但你的标准就是：能反光。</p>
+<p>你不觉得这活低人一等。你是真这么想的：没人扫，城市撑不了一天。</p>
+<p>你弯下腰的样子，有的人看不见。但整条街因为你，每天重新变干净了。</p>
+<p class="result-highlight">你是<b>城市最早看见日出的人</b>。</p>
+<p>致敬每一位像时传祥那样、用扫帚写诗的环卫工人——你扫掉的不是垃圾，是这座城市不能见人的一面。</p>`
+            },
+            'resting': {
+                id: 'resting',
+                name: '休息中的创作者',
+                icon: '☁️',
+                title: '你是 为生活按下暂停键的人',
+                subtitle: '你骨子里，是休息中的创作者',
+                representative: '代表人物：陶渊明',
+                quote: '今天南山归我，城市归你们。',
+                content: `<p>你是那种对"美"和"意义"格外敏感的人。</p>
+<p>别人埋头赶路的时候，你会停下来看云。你未必是偷懒——你只是相信：劳动的意义不在多少，而在对不对。</p>
+<p>你可能不爱说话，但你写下的字、拍下的照片、哼出来的旋律，在某个你不知道的时刻，安慰过一个人。</p>
+<p>你不是不劳动。你的劳动，是让这个世界记得停下来喘口气。</p>
+<p class="result-highlight">你是<b>为生活按下暂停键的人</b>。</p>
+<p>致敬每一位像陶渊明那样、用创造对抗喧哗的劳动者——今天你休息，南山归你，城市归我们。</p>`
+            }
+        };
+
+        // ===== 全局状态 =====
+        let currentQuestion = 0;
+        let scores = { I: 0, E: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        let finalResult = null;
+
+        // ===== 页面切换 =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // ===== 开始测试 =====
+        function startTest() {
+            currentQuestion = 0;
+            scores = { I: 0, E: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            finalResult = null;
+            showPage('page-question');
+            renderQuestion();
+        }
+
+        // ===== 渲染题目 =====
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('qNumber').textContent = `第 ${q.id} / 10 题`;
+            document.getElementById('qTitle').textContent = q.title;
+            document.getElementById('qIllustration').textContent = q.illustration;
+            document.getElementById('progressFill').style.width = `${(currentQuestion / 10) * 100}%`;
+
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-item';
+                btn.innerHTML = `<span class="option-letter">${letters[index]}</span>${opt.text}`;
+                btn.onclick = () => selectOption(index);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        // ===== 选择选项 =====
+        function selectOption(optionIndex) {
+            const q = questions[currentQuestion];
+            const selectedScores = q.options[optionIndex].scores;
+
+            // 累积分值
+            Object.keys(selectedScores).forEach(key => {
+                if (key === 'direct') {
+                    // 第10题直接指向结果
+                    finalResult = selectedScores[key];
+                } else {
+                    scores[key] = (scores[key] || 0) + selectedScores[key];
+                }
+            });
+
+            // 下一题或显示结果
+            currentQuestion++;
+            if (currentQuestion < 10) {
+                renderQuestion();
+                // 滚动到顶部
+                document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showResult();
+            }
+        }
+
+        // ===== 计算结果 =====
+        function calculateResult() {
+            // 如果第10题有直接指向
+            if (finalResult) {
+                return finalResult;
+            }
+
+            // 否则根据前9题的MBTI维度判断
+            const mbti = {
+                I_E: scores.I >= scores.E ? 'I' : 'E',
+                S_N: scores.S >= scores.N ? 'S' : 'N',
+                T_F: scores.T >= scores.F ? 'T' : 'F',
+                J_P: scores.J >= scores.P ? 'J' : 'P'
+            };
+
+            const type = mbti.I_E + mbti.S_N + mbti.T_F + mbti.J_P;
+
+            // 映射MBTI到结果
+            const mbtiToResult = {
+                'INTJ': 'engineer',
+                'INTP': 'engineer',
+                'ENTJ': 'engineer',
+                'ENTP': 'engineer',
+                'ESFJ': 'nurse',
+                'ISFJ': 'nurse',
+                'ENFJ': 'nurse',
+                'INFJ': 'nurse',
+                'ISTP': 'craftsman',
+                'ISFP': 'craftsman',
+                'ESTP': 'craftsman',
+                'ESFP': 'craftsman',
+                'ENFP': 'teacher',
+                'INFP': 'resting',
+                'ESTJ': 'cleaner',
+                'ISTJ': 'cleaner',
+            };
+
+            return mbtiToResult[type] || 'engineer';
+        }
+
+        // ===== 显示结果 =====
+        function showResult() {
+            const resultKey = calculateResult();
+            const result = results[resultKey];
+
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultSubtitle').textContent = result.subtitle;
+            document.getElementById('resultRepresentative').textContent = result.representative;
+            document.getElementById('resultContent').innerHTML = result.content;
+
+            // 存储当前结果用于海报
+            document.getElementById('page-result').dataset.resultKey = resultKey;
+
+            showPage('page-result');
+            document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== 显示海报 =====
+        function showPoster() {
+            const resultKey = document.getElementById('page-result').dataset.resultKey;
+            const result = results[resultKey];
+
+            document.getElementById('posterIcon').textContent = result.icon;
+            document.getElementById('posterQuote').textContent = result.quote;
+            document.getElementById('posterIdentity').textContent = '—— ' + result.name + ' · ' + result
+            .representative.replace('代表人物：', '');
+            document.getElementById('posterModal').classList.add('show');
+        }
+
+        // ===== 关闭海报 =====
+        function closePoster() {
+            document.getElementById('posterModal').classList.remove('show');
+        }
+
+        // ===== 重新测试 =====
+        function restartTest() {
+            currentQuestion = 0;
+            scores = { I: 0, E: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            finalResult = null;
+            showPage('page-cover');
+            document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== 点击弹窗外部关闭 =====
+        document.getElementById('posterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePoster();
+            }
+        });
+
+        // ===== 初始化 =====
+        console.log('🧑‍🏭 测测你的"劳动者本色" H5已就绪');
+        console.log('📱 支持微信内置浏览器、Safari、Chrome等');
+        console.log('🔗 可直接部署到服务器或Gitee Pages使用');
+    </script>
+</body>
+</html>
